@@ -166,3 +166,9 @@ h1, h2, h3 { font: 520 2rem/1.08 var(--serif); letter-spacing: -.03em; }
   .footer-inner > .text-link { margin-left: auto; }
   .reading-page { padding-block: 1.75rem 2.5rem; }
 }
+@media (max-width: 380px) {
+  .header-inner { gap: .45rem; }
+  .header-inner .wordmark { font-size: 1.3rem; }
+  .site-header nav { gap: .45rem; }
+  .site-header nav a { font-size: .75rem; }
+}
