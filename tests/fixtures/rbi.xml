@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Example Reserve Bank of India releases</title>
+    <item>
+      <title>Example auction of government securities</title>
+      <link>https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=1&amp;utm_medium=rss</link>
+      <pubDate>Mon, 28 Dec 2026 17:50:00</pubDate>
+    </item>
+    <item>
+      <title>Example monetary penalty</title>
+      <link>https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=2</link>
+      <pubDate>2026-12-27</pubDate>
+    </item>
+  </channel>
+</rss>

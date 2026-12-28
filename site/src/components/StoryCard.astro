@@ -1,0 +1,17 @@
+---
+import type { Story } from '../lib/publication';
+import { formatDate, sitePath } from '../lib/site';
+
+interface Props { story: Story }
+const { story } = Astro.props;
+---
+
+<article class="story-card" data-story data-topic={story.topic} data-region={story.region}>
+  <div class="story-meta"><span class="topic">{story.topic}</span><span>{story.region}</span></div>
+  <h3><a class="story-title" href={sitePath(`stories/${story.slug}/`)}>{story.headline}</a></h3>
+  <p>{story.summary}</p>
+  <div class="story-card-footer">
+    <time datetime={story.published_at}>{formatDate(story.published_at)}</time>
+    <span class="card-arrow" aria-hidden="true">↗</span>
+  </div>
+</article>

@@ -1,0 +1,17 @@
+{
+  "slug": "sec-cross-border-enforcement",
+  "headline": "SEC brings cross-border cases over trading and IPO conduct",
+  "summary": "The U.S. regulator announced charges against 26 people and eight entities in cases involving alleged stock manipulation and other misconduct.",
+  "topic": "Fraud & enforcement",
+  "region": "Americas",
+  "published_at": "2026-12-28",
+  "what_happened": "The Securities and Exchange Commission announced charges against 26 people and eight entities on 8 December. The actions included contested cases alleging coordinated trading in U.S.-listed stocks and inaccurate representations about share allocations in initial public offerings.",
+  "why_it_matters": "Coordinated trading can create the appearance of demand in a stock and leave buyers exposed when the people behind it sell. The IPO cases also put attention on brokers and underwriters, whose disclosures about share distribution help exchanges evaluate listing requirements.",
+  "what_to_watch": "Follow court filings in the contested cases and any subsequent SEC or exchange guidance about how intermediaries check and report share allocations.",
+  "sources": [{
+    "publisher": "U.S. Securities and Exchange Commission",
+    "title": "Cross-border enforcement actions",
+    "url": "https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american",
+    "date": "2026-12-08"
+  }]
+}

@@ -1,0 +1,103 @@
+---
+import Shell from '../layouts/Shell.astro';
+import StoryCard from '../components/StoryCard.astro';
+import { getPublication } from '../lib/publication';
+import { brand, formatDate, sitePath, tagline } from '../lib/site';
+
+const { stories, latestIssue } = await getPublication();
+const [lead] = latestIssue.stories;
+const topics = [...new Set(stories.map((story) => story.topic))].sort();
+const regions = [...new Set(stories.map((story) => story.region))].sort();
+---
+
+<Shell active="latest">
+  <div class="wrap home">
+    <section class="masthead" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="edition-dot" aria-hidden="true"></span> The market brief</p>
+      <h1 id="page-title">Money in focus.</h1>
+      <p class="masthead-copy">{tagline}</p>
+      <a class="edition-date" href={sitePath(`editions/${latestIssue.issue_id}/`)}>
+        <span class="eyebrow">Current edition</span>
+        <span><time datetime={latestIssue.published_at}>{formatDate(latestIssue.published_at)}</time> <span aria-hidden="true">↗</span></span>
+      </a>
+    </section>
+
+    <article class="lead-story" aria-labelledby="lead-title">
+      <img src={sitePath('images/financial-district.jpg')} width="1536" height="1024" alt="" fetchpriority="high" />
+      <div class="lead-content">
+        <p class="eyebrow lead-label"><span class="lead-dot" aria-hidden="true"></span> Top story <span aria-hidden="true">/</span> {lead.region}</p>
+        <h2 id="lead-title">{lead.headline}</h2>
+        <p>{lead.summary}</p>
+        <a class="button button-lime" href={sitePath(`stories/${lead.slug}/`)}>Read the story <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <section class="latest" aria-labelledby="stories-title">
+      <div class="section-heading">
+        <h2 id="stories-title">Latest stories</h2>
+        <div class="filter-controls" data-filters hidden>
+          <label>Topic
+            <select name="topic">
+              <option value="">All topics</option>
+              {topics.map((topic) => <option value={topic}>{topic}</option>)}
+            </select>
+          </label>
+          <label>Region
+            <select name="region">
+              <option value="">All regions</option>
+              {regions.map((region) => <option value={region}>{region}</option>)}
+            </select>
+          </label>
+        </div>
+      </div>
+      <p class="sr-only" data-status role="status"></p>
+      <div class="story-grid">{stories.map((story) => <StoryCard story={story} />)}</div>
+      <div class="empty-state" data-empty hidden>
+        <p>No stories match these filters.</p>
+        <button class="text-link" type="button" data-clear>Clear filters</button>
+      </div>
+    </section>
+
+    <aside class="newsletter-band" aria-labelledby="newsletter-title">
+      <div>
+        <p class="eyebrow">The {brand} newsletter</p>
+        <h2 id="newsletter-title">The edition, in one email.</h2>
+        <p>See what the stories look like in your inbox.</p>
+      </div>
+      <a class="button button-dark" href={sitePath(`editions/${latestIssue.issue_id}/email/`)}>Preview the email <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+</Shell>
+
+<script>
+  const filters = document.querySelector<HTMLElement>('[data-filters]');
+  const topic = filters?.querySelector<HTMLSelectElement>('select[name="topic"]');
+  const region = filters?.querySelector<HTMLSelectElement>('select[name="region"]');
+  const stories = [...document.querySelectorAll<HTMLElement>('[data-story]')];
+  const status = document.querySelector<HTMLElement>('[data-status]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+
+  if (filters && topic && region && status && empty) {
+    const updateStories = () => {
+      let visibleCount = 0;
+      for (const story of stories) {
+        const matchesTopic = !topic.value || story.dataset.topic === topic.value;
+        const matchesRegion = !region.value || story.dataset.region === region.value;
+        story.hidden = !matchesTopic || !matchesRegion;
+        if (!story.hidden) visibleCount++;
+      }
+      empty.hidden = visibleCount !== 0;
+      status.textContent = `${visibleCount} ${visibleCount === 1 ? 'story' : 'stories'} shown.`;
+    };
+
+    filters.addEventListener('change', updateStories);
+    empty.querySelector('[data-clear]')?.addEventListener('click', () => {
+      topic.value = '';
+      region.value = '';
+      updateStories();
+      topic.focus();
+    });
+    updateStories();
+    filters.hidden = false;
+  }
+</script>

@@ -1,0 +1,17 @@
+{
+  "slug": "rbi-bank-bad-loans-september",
+  "headline": "Bad loans fall to 1.5% at India’s commercial banks",
+  "summary": "The RBI reported that the share of bad loans fell through September while credit and deposits grew faster over the fiscal year.",
+  "topic": "Banking",
+  "region": "Asia-Pacific",
+  "published_at": "2026-12-28",
+  "what_happened": "In its 28 December review of the banking sector, the Reserve Bank of India said scheduled commercial banks’ gross non-performing asset ratio had fallen from 1.7% at the end of March to 1.5% at the end of September. The RBI also reported faster deposit and credit growth during fiscal year 2025–26.",
+  "why_it_matters": "A smaller share of troubled loans can ease pressure on what banks set aside for losses. It can also give them more room to lend if demand holds up and deposits keep pace. The headline ratio covers the sector, so results can vary across individual banks and loan categories.",
+  "what_to_watch": "Check whether credit quality holds in the next banking results. The flow of newly troubled loans and the pace of deposit growth will help show whether banks can keep growing their loan books comfortably.",
+  "sources": [{
+    "publisher": "Reserve Bank of India",
+    "title": "Report on Trend and Progress of Banking in India 2025–26",
+    "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64263",
+    "date": "2026-12-28"
+  }]
+}

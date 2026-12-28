@@ -1,0 +1,35 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Shell from '../../../layouts/Shell.astro';
+import { getPublication, type Issue } from '../../../lib/publication';
+import { brand, formatDate, sitePath } from '../../../lib/site';
+
+export const getStaticPaths = (async () => {
+  const { issues } = await getPublication();
+  return issues.map((issue) => ({ params: { issue: issue.issue_id }, props: { issue } }));
+}) satisfies GetStaticPaths;
+const { issue } = Astro.props as { issue: Issue };
+---
+
+<Shell title={`Email preview for ${formatDate(issue.published_at)}`} active="archive">
+  <div class="wrap reading-page email-page">
+    <a class="back-link" href={sitePath(`editions/${issue.issue_id}/`)}>← Read this edition on the site</a>
+    <h1 class="preview-title">Email preview</h1>
+    <p class="preview-subject"><strong>Subject</strong> {issue.title}</p>
+    <article class="email-message" aria-label="Newsletter draft">
+      <header class="email-header">
+        <p class="eyebrow">The market brief · <time datetime={issue.published_at}>{formatDate(issue.published_at)}</time></p>
+        <h2>{brand}</h2>
+      </header>
+      <div class="email-body">
+        <p class="email-intro">{issue.summary}</p>
+        {issue.stories.map((story) => <section>
+          <div class="story-meta"><span class="topic">{story.topic}</span><span>{story.region}</span></div>
+          <h3>{story.headline}</h3>
+          <p>{story.summary}</p>
+          <a class="text-link" href={sitePath(`stories/${story.slug}/`)}>Read the full story <span aria-hidden="true">↗</span></a>
+        </section>)}
+      </div>
+    </article>
+  </div>
+</Shell>

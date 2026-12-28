@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Example Federal Reserve press releases</title>
+    <item>
+      <title>Example monetary policy statement</title>
+      <link>https://www.federalreserve.gov/press/example?prid=42&amp;utm_source=feed#note</link>
+      <guid>policy-statement</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <description>This is example prose that the collector should never export.</description>
+    </item>
+    <item>
+      <title>Example monetary policy statement, revised</title>
+      <link>https://www.federalreserve.gov/press/example?prid=42</link>
+      <guid>policy-statement</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-27T10:00:00Z</atom:updated>
+    </item>
+    <item>
+      <title>Example syndicated copy</title>
+      <link>https://www.federalreserve.gov/press/example?prid=42&amp;fbclid=example</link>
+      <guid>syndicated-copy</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Missing date</title><link>https://www.federalreserve.gov/missing</link>
+    </item>
+    <item>
+      <title>Invalid date</title><link>https://www.federalreserve.gov/invalid</link><pubDate>not a date</pubDate>
+    </item>
+    <item>
+      <title>Example archived item</title><link>https://www.federalreserve.gov/archive</link>
+      <pubDate>Sun, 06 Dec 2026 08:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Example future item</title><link>https://www.federalreserve.gov/future</link>
+      <pubDate>Wed, 30 Dec 2026 08:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

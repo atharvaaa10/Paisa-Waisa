@@ -1,0 +1,60 @@
+# Paisa Waisa implementation plan
+
+Use the [roadmap](ROADMAP.md) for phase gates, the [PRD](PRD.md) for reader requirements, and the [architecture](ARCHITECTURE.md) for the planned data contracts. Work starts with a locally viewable edition. Each later phase builds on that edition and preserves its URLs.
+
+## Phase 0. Design baseline
+
+- [x] Document product scope, editorial policy, technical architecture, phase gates, and implementation tasks.
+- [x] Use Paisa Waisa as the working name and keep the display name in one site configuration file.
+
+## Phase 1. First complete edition
+
+**Status:** Complete. The production build generated seven pages. The topic and region filters, empty state, mobile and desktop layouts, source links, and email story order were verified. A build with a missing issue story was rejected.
+
+| Task | Implementation and verification |
+| --- | --- |
+| 1.1 Scaffold | Set up Astro and pin the runtime and dependencies. Add documented local commands to install, run, build, and preview. Confirm a clean build. |
+| 1.2 Define the content | Implement story and issue schemas with stable slugs, source links, timestamps, topics, and regions. Verify a bad issue reference fails the build. |
+| 1.3 Build the reader journey | Build the homepage, story pages, issue archive, and issue preview. Add combined filters, keyboard-accessible controls, clear empty states, and usable default content with JavaScript disabled. |
+| 1.4 Curate a real edition | Select three stories spanning at least two regions. Verify each event against the original source, write the market explanation, and reference the three stories from one issue. |
+| 1.5 Review the milestone | View the build on mobile and desktop. Check the filters, story URLs, source links, dates, and digest links. Compare the issue's story ordering in both previews. |
+
+**Delivery:** one reproducible local build with a homepage, three reviewed story pages, an archive entry, and an email draft preview.
+
+## Phase 2. Scheduled collection
+
+**Status:** The collector and workflow are implemented. Two local live runs returned 23 candidates from all three publishers with stable IDs. The GitHub-hosted schedule can be verified once the workflow is on a remote default branch. The SEC review identified form-filtered RSS as the next filings option.
+
+| Task | Implementation and verification |
+| --- | --- |
+| 2.1 Add adapters | Configure Fed, ECB, and RBI feeds. Do a live check of URLs, available fields, timestamps, and access conditions. Check the SEC filings path separately before adding it. |
+| 2.2 Normalize and deduplicate | Produce the candidate snapshot defined in the architecture. Re-run identical input and verify stable IDs. Verify a changed entry updates the candidate metadata while preserving identity. |
+| 2.3 Handle unreliable feeds | Add test fixtures for duplicate links, a revised release, missing or invalid dates, a timeout, and an all-source failure. Verify a single outage retains results from the other sources and a total outage produces a failing run. |
+| 2.4 Run on a schedule | Configure a scheduled and manually dispatchable workflow with bounded artifact retention. Publish per-source counts and failure reasons in the run summary. Walk through importing the snapshot and promoting a candidate into a reviewed story. |
+
+## Phase 3. Public web pilot
+
+| Task | Implementation and verification |
+| --- | --- |
+| 3.1 Deploy | Configure GitHub Pages and deploy the reviewed edition. Check the public URL as an anonymous reader, including navigation and assets under the repository path. |
+| 3.2 Confirm publishing controls | Validate content on changes and make sure a failed build does not deploy. Verify a failed collection does not change the live edition. |
+| 3.3 Exercise corrections and recovery | Publish a small, clearly documented correction and verify its URL stays stable. Exercise restoring a known-good build and running collection manually. |
+| 3.4 Document the reader experience | Describe the initial source coverage, time labels, editorial approach, and update cadence on the site. Check that published stories, history, and filters are usable at mobile sizes. |
+
+## Phase 4. Email pilot
+
+| Task | Implementation and verification |
+| --- | --- |
+| 4.1 Configure signup | Confirm eligibility and use a provider-authorized sender account. Configure the hosted form, confirmation, unsubscribe, and the provider's sender and footer settings. Share the signup only after a test subscription works. |
+| 4.2 Prepare the first email | Create a provider draft using the same issue as the site. Verify the links are absolute public URLs, the subject and ordering are correct, and the footer works on mobile. |
+| 4.3 Test and release | Send to a test inbox, follow the links, unsubscribe, and confirm the subscriber status in the provider. Send to opted-in pilot readers after review. Record the issue ID, send time, and provider status. Confirm the provider's record before retrying an uncertain send. |
+
+## Phase 5. Reliability and coverage review
+
+- Over a week, record expected collection runs, actual start times, per-source failures, and source-to-publication lag. Use these observations to choose the next reliability fix.
+- Review reader feedback and gaps by topic and region. Prioritize one addition at a time, such as IPO filings, fraud warnings, or regional releases.
+- Scope price-driven alerts only after verifying usage rights and expected cost. Scope assisted drafting only after collecting enough reviewed examples to check attribution, numerical accuracy, and market explanations.
+
+## Build order and parallel work
+
+The critical path is **content schema → first reviewed edition → live sources → public deployment → email pilot**. The shortlist of additional sources and eligibility checks for an email provider can progress while the local site is being built. The newsletter can stay in preview if the provider setup is pending while the public website proceeds.

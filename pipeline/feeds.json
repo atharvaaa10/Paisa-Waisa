@@ -1,0 +1,27 @@
+[
+  {
+    "source_id": "fed",
+    "publisher": "Federal Reserve Board",
+    "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+    "topic": "Banking",
+    "region": "Americas",
+    "lookback_days": 14
+  },
+  {
+    "source_id": "ecb",
+    "publisher": "European Central Bank",
+    "url": "https://www.ecb.europa.eu/rss/press.html",
+    "topic": "Monetary policy",
+    "region": "Europe",
+    "lookback_days": 14
+  },
+  {
+    "source_id": "rbi",
+    "publisher": "Reserve Bank of India",
+    "url": "https://rbi.org.in/pressreleases_rss.xml",
+    "topic": "Banking",
+    "region": "Asia-Pacific",
+    "lookback_days": 7,
+    "utc_offset_minutes": 330
+  }
+]

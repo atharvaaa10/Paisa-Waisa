@@ -1,0 +1,58 @@
+name: Collect news candidates
+
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: news-collection-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check collector fixtures
+        run: python -m unittest discover -s tests
+      - name: Restore previous successful snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! prior_run=$(gh run list --workflow collect-news.yml --branch "$GITHUB_REF_NAME" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty'); then
+            echo '::warning::Could not look up a previous snapshot. Collection will continue without one.'
+            exit 0
+          fi
+          if [[ -n "$prior_run" && "$prior_run" != "$GITHUB_RUN_ID" ]]; then
+            if ! gh run download "$prior_run" --name news-candidates --dir "$RUNNER_TEMP/paisa-waisa/previous"; then
+              echo '::warning::The previous snapshot is unavailable. Collection will continue without one.'
+            fi
+          fi
+      - name: Collect official feeds
+        run: |
+          previous="$RUNNER_TEMP/paisa-waisa/previous/candidates.json"
+          output="$RUNNER_TEMP/paisa-waisa/current/candidates.json"
+          args=(--output "$output")
+          if [[ -s "$previous" ]]; then
+            args+=(--previous "$previous")
+          fi
+          python -m pipeline.collect "${args[@]}"
+      - name: Upload editorial review queue
+        uses: actions/upload-artifact@v6
+        with:
+          name: news-candidates
+          path: ${{ runner.temp }}/paisa-waisa/current/candidates.json
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true

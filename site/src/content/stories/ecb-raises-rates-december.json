@@ -1,0 +1,17 @@
+{
+  "slug": "ecb-raises-rates-december",
+  "headline": "ECB lifts its deposit rate to 2.75%",
+  "summary": "A lingering energy shock pushed the European Central Bank to raise rates. Higher borrowing costs could weigh on households and businesses already dealing with more expensive energy.",
+  "topic": "Monetary policy",
+  "region": "Europe",
+  "published_at": "2026-12-28",
+  "what_happened": "The European Central Bank announced on 17 December that it would raise its three key rates by 25 basis points. The deposit rate rose to 2.75% effective 23 December. The ECB pointed to a more persistent energy shock and projected headline inflation of 3.1% in 2027.",
+  "why_it_matters": "When policy rates rise, banks can face higher funding costs and borrowers may pay more for new or variable-rate loans. That can cool demand while businesses are already absorbing more expensive energy. The effect will vary with how quickly financing costs change and how much of the energy bill firms pass on to customers.",
+  "what_to_watch": "Watch energy prices and the next euro-area inflation readings. The ECB’s concern is whether higher energy costs continue to spread into the prices of other goods and services.",
+  "sources": [{
+    "publisher": "European Central Bank",
+    "title": "Monetary policy decisions",
+    "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+    "date": "2026-12-17"
+  }]
+}

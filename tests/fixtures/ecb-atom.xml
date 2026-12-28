@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Example Atom press releases</title>
+  <entry>
+    <title>Example ECB press release about interest rates</title>
+    <id>example-ecb</id>
+    <link rel="self" href="https://www.ecb.europa.eu/rss/press.html" />
+    <link rel="alternate" href="https://www.ecb.europa.eu//press/example.html" />
+    <published>2026-12-24T08:00:00+01:00</published>
+    <updated>2026-12-24T09:00:00+01:00</updated>
+  </entry>
+</feed>
