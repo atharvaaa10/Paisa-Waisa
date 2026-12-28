@@ -11,7 +11,7 @@ export const getStaticPaths = (async () => {
 const { issue } = Astro.props as { issue: Issue };
 ---
 
-<Shell title={`Email preview for ${formatDate(issue.published_at)}`} active="archive">
+<Shell title={`Email preview for ${formatDate(issue.published_at)}`} active="archive" noIndex>
   <div class="wrap reading-page email-page">
     <a class="back-link" href={sitePath(`editions/${issue.issue_id}/`)}>← Read this edition on the site</a>
     <h1 class="preview-title">Email preview</h1>

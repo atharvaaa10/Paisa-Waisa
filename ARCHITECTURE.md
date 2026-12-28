@@ -24,7 +24,7 @@ flowchart LR
 | Collector | Python parses RSS and Atom from configured sources. The system curl executable fetches them over HTTPS with certificate checks, a response limit, and bounded retries. Each feed has its own lookback window. |
 | Candidate snapshot | The collector writes `.news/candidates.json` locally. GitHub Actions uploads the equivalent artifact for seven days. It includes source metadata and per-source counts. Use the previous successful artifact to compare runs when available. |
 | Editorial review | A maintainer drafts and reviews stories using the snapshot and original sources. A merge to the default branch publishes only the reviewed content after validation. |
-| Hosting and build | GitHub Actions checks content on pull requests and builds and deploys on the default branch. Manual runs are available for collection and controlled redeployment. |
+| Hosting and build | The website workflow checks content on pull requests and builds on `main`. It verifies generated links and assets under the Pages base path before deploying a successful build. Collection and deployment have separate workflows. |
 | Newsletter | Begin with a hosted opt-in form and manual send from the reviewed digest preview. WordPress.com is the free-plan candidate, subject to sender eligibility and a successful test. |
 
 ### Repository layout
@@ -36,7 +36,7 @@ site/src/content/issues/  Ordered digest manifests
 pipeline/                 Feed configuration and Python collector
 config/taxonomy.json      Topic and region labels shared by the collector and site
 tests/fixtures/           Representative source fixtures
-.github/workflows/        Scheduled collection workflow. Pages deployment follows in Phase 3.
+.github/workflows/        Scheduled collection and GitHub Pages deployment
 ```
 
 ## Data contracts

@@ -7,10 +7,12 @@ import { brand, sitePath, tagline } from '../lib/site';
 interface Props {
   title?: string;
   description?: string;
-  active?: 'latest' | 'archive';
+  active?: 'latest' | 'archive' | 'about';
+  noIndex?: boolean;
 }
 
-const { title, description = tagline, active } = Astro.props;
+const { title, description = tagline, active, noIndex = false } = Astro.props;
+const canonical = Astro.site && !noIndex ? new URL(Astro.url.pathname, Astro.site) : undefined;
 ---
 
 <!doctype html>
@@ -20,6 +22,8 @@ const { title, description = tagline, active } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f8f7f1" />
+    {canonical && <link rel="canonical" href={canonical.href} />}
+    {noIndex && <meta name="robots" content="noindex" />}
     <title>{title ? `${title} | ${brand}` : `${brand} | Global finance news`}</title>
   </head>
   <body>
@@ -30,6 +34,7 @@ const { title, description = tagline, active } = Astro.props;
         <nav aria-label="Main navigation">
           <a href={sitePath()} aria-current={active === 'latest' ? 'page' : undefined}>Latest</a>
           <a href={sitePath('editions/')} aria-current={active === 'archive' ? 'page' : undefined}>Editions</a>
+          <a href={sitePath('about/')} aria-current={active === 'about' ? 'page' : undefined}>About</a>
         </nav>
         <a class="header-cta" href={sitePath('editions/#newsletter')}>The newsletter <span aria-hidden="true">↗</span></a>
       </div>

@@ -23,7 +23,7 @@ Use the [roadmap](ROADMAP.md) for phase gates, the [PRD](PRD.md) for reader requ
 
 ## Phase 2. Scheduled collection
 
-**Status:** The collector and workflow are implemented. Two local live runs returned 23 candidates from all three publishers with stable IDs. The GitHub-hosted schedule can be verified once the workflow is on a remote default branch. The SEC review identified form-filtered RSS as the next filings option.
+**Status:** The collector and workflow are on GitHub. Two local live runs returned 23 candidates from all three publishers with stable IDs. The SEC review identified form-filtered RSS as the next filings option.
 
 | Task | Implementation and verification |
 | --- | --- |
@@ -33,6 +33,8 @@ Use the [roadmap](ROADMAP.md) for phase gates, the [PRD](PRD.md) for reader requ
 | 2.4 Run on a schedule | Configure a scheduled and manually dispatchable workflow with bounded artifact retention. Publish per-source counts and failure reasons in the run summary. Walk through importing the snapshot and promoting a candidate into a reviewed story. |
 
 ## Phase 3. Public web pilot
+
+[Public website](https://atharvaaa10.github.io/Paisa-Waisa/) · [Website workflow](https://github.com/atharvaaa10/Paisa-Waisa/actions/workflows/deploy-pages.yml) · [Recovery procedures](README.md#deploy-and-recover-the-public-site)
 
 | Task | Implementation and verification |
 | --- | --- |

@@ -1,0 +1,29 @@
+---
+import Shell from '../layouts/Shell.astro';
+import { brand, sitePath } from '../lib/site';
+---
+
+<Shell title="About the coverage" active="about">
+  <div class="wrap reading-page">
+    <header class="reading-header">
+      <p class="eyebrow">Editorial policy</p>
+      <h1>About the coverage</h1>
+      <p class="dek">{brand} follows global finance and explains how each development could affect markets, companies, or consumers.</p>
+    </header>
+    <div class="article-body">
+      <section>
+        <h2>Where the stories come from</h2>
+        <p>Our pilot draws on selected releases from the U.S. Federal Reserve, the European Central Bank, and the Reserve Bank of India. We also check other primary sources when a story warrants it. Each story links to the material that supports it.</p>
+      </section>
+      <section>
+        <h2>How often we update</h2>
+        <p>The collector is scheduled to check those feeds every two hours. Stories appear after editorial review. We show story publication dates in UTC and list the dates of the original releases in the sources section.</p>
+      </section>
+      <section class="impact-box">
+        <h2>How we explain market impact</h2>
+        <p>We distinguish what a source confirmed from possible effects and name the next development that could clarify the impact. Lead artwork is illustrative. When we correct a material error, we date the note and keep it on the original story page.</p>
+      </section>
+      <a class="text-link" href={sitePath('editions/')}>Browse the edition archive <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</Shell>
