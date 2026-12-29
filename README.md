@@ -22,12 +22,12 @@ npm run build
 npm run preview
 ```
 
-## First edition
+## Published editions
 
 - `/` shows the lead story and the feed with combined topic and region filters.
 - `/editions/` lists the available issues.
-- `/editions/2026-12-28/` contains the first reviewed issue.
-- `/editions/2026-12-28/email/` previews the email with the same story order as the public edition and provides a downloadable text draft.
+- The [29 December edition](https://atharvaaa10.github.io/Paisa-Waisa/editions/2026-12-29/) covers India's bond auction, South Africa's leading indicator, and U.S. bank capital. Its [email preview](https://atharvaaa10.github.io/Paisa-Waisa/editions/2026-12-29/email/) has a downloadable text draft.
+- The [28 December edition](https://atharvaaa10.github.io/Paisa-Waisa/editions/2026-12-28/) is the first reviewed issue and remains in the archive.
 
 ## Edit an edition
 
@@ -45,7 +45,7 @@ GitHub Pages uses **GitHub Actions** as its publishing source. The [website work
 
 ## Email pilot
 
-The [email preview](https://atharvaaa10.github.io/Paisa-Waisa/editions/2026-12-28/email/) and [text draft](https://atharvaaa10.github.io/Paisa-Waisa/editions/2026-12-28/draft.txt) are live. Both use the same three reviewed stories, market explanations, and absolute story links. Subscriber signup and delivery are pending publisher setup.
+The latest [email preview](https://atharvaaa10.github.io/Paisa-Waisa/editions/2026-12-29/email/) and [text draft](https://atharvaaa10.github.io/Paisa-Waisa/editions/2026-12-29/draft.txt) are live. Both use the same three reviewed stories, market explanations, and absolute story links. Subscriber signup and delivery are pending publisher setup.
 
 ### Finish the WordPress.com setup
 

@@ -1,0 +1,19 @@
+{
+  "slug": "india-government-bond-auction-january-2027",
+  "headline": "India schedules a ₹36,000 crore bond auction",
+  "summary": "The government plans to reopen two long-dated bonds on 1 January. The auction will show what yields investors demand for debt maturing in 2041 and 2076.",
+  "topic": "Markets & companies",
+  "region": "Asia-Pacific",
+  "published_at": "2026-12-29",
+  "what_happened": "In a 28 December notice, the Reserve Bank of India said the government would offer ₹23,000 crore of a bond maturing in 2041 and ₹13,000 crore of a bond maturing in 2076. The auction is scheduled for 1 January 2027, with settlement on 4 January.",
+  "why_it_matters": "The auction adds supply at the long end of India’s government bond market. How the accepted yields compare with yields on the same bonds in the secondary market can help show how much extra return investors wanted to absorb that supply.",
+  "what_to_watch": "Look for the cut-off yield and the amount accepted for each bond when the RBI publishes the results. Compare the two maturities separately because demand for the 2041 bond may differ from demand for the 2076 bond.",
+  "sources": [
+    {
+      "publisher": "Reserve Bank of India",
+      "title": "Auction of Government of India Dated Securities",
+      "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64271",
+      "date": "2026-12-28"
+    }
+  ]
+}

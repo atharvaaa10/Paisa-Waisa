@@ -1,0 +1,25 @@
+{
+  "slug": "fed-large-bank-capital-surcharge-2027",
+  "headline": "Fed holds big-bank capital surcharge steady through 2027",
+  "summary": "The Federal Reserve will keep the additional capital requirement for the largest and most complex U.S. banks at 2026 levels until its revised rule takes effect.",
+  "topic": "Banking",
+  "region": "Americas",
+  "published_at": "2026-12-29",
+  "what_happened": "On 21 December, the Federal Reserve said the additional capital requirement for the largest and most complex U.S. banks would stay at 2026 levels through 31 December 2027. The rule revising that requirement takes effect on 1 January 2028.",
+  "why_it_matters": "The surcharge affects how much loss-absorbing capital these banks have to hold. Keeping it steady gives affected banks a known requirement for 2027 as they plan lending and capital distributions. Each bank’s decisions also depend on its earnings, risks, and other capital requirements.",
+  "what_to_watch": "Look for affected banks to explain how they expect the revised rule to change their capital requirements from 2028 and how they plan to manage the transition.",
+  "sources": [
+    {
+      "publisher": "Federal Reserve Board",
+      "title": "Additional capital requirement maintained through 2027",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+      "date": "2026-12-21"
+    },
+    {
+      "publisher": "Federal Reserve Board, FDIC and OCC",
+      "title": "Final rules modernizing the regulatory capital framework",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
+      "date": "2026-12-10"
+    }
+  ]
+}
