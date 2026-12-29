@@ -65,6 +65,8 @@ Use the [roadmap](ROADMAP.md) for phase gates, the [PRD](PRD.md) for reader requ
 
 **Status:** In progress. The scheduled run observed at 00:39 UTC on 29 December 2026 collected 22 candidates from the Fed, ECB, and RBI. A single run cannot establish the normal cadence. The South African Reserve Bank feed adds the first automated coverage for Africa. The collector now creates the summary folder on the first run and reports release freshness by source. [Baseline scheduled run](https://github.com/atharvaaa10/Paisa-Waisa/actions/runs/52418627038) · [SARB feed](https://www.resbank.co.za/en/home/quick-links/rss-feeds)
 
+**Verified expansion:** GitHub Actions collected 42 candidates from four healthy feeds, including 20 from South Africa. All 13 collector tests passed. The deployed About page lists the South African Reserve Bank. [Hosted collection](https://github.com/atharvaaa10/Paisa-Waisa/actions/runs/52455426329) · [Deployment](https://github.com/atharvaaa10/Paisa-Waisa/actions/runs/52455424506)
+
 - Observe the seven UTC days beginning 29 December 2026. Track the expected slots at minute 17 every two hours, the run creation and start times, and any gap or delayed start. Count manual runs separately.
 - For each source, track errors, the newest valid release time, and how many candidates entered the queue. Compare regional and topic totals across runs. Use the summaries before the seven-day artifacts expire.
 - Record source-to-publication lag in calendar days when a story has date-only timestamps. The first edition's baseline is zero days for the RBI story, 11 days for the ECB story, and 20 days for the SEC story. These are three curated stories and do not establish an ongoing publishing target.
