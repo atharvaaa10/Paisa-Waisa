@@ -25,7 +25,7 @@ flowchart LR
 | Candidate snapshot | The collector writes `.news/candidates.json` locally. GitHub Actions uploads the equivalent artifact for seven days. It includes source metadata and per-source counts. Use the previous successful artifact to compare runs when available. |
 | Editorial review | A maintainer drafts and reviews stories using the snapshot and original sources. A merge to the default branch publishes only the reviewed content after validation. |
 | Hosting and build | The website workflow checks content on pull requests and builds on `main`. It verifies generated links and assets under the Pages base path before deploying a successful build. Collection and deployment have separate workflows. |
-| Newsletter | Begin with a hosted opt-in form and manual send from the reviewed digest preview. WordPress.com is the free-plan candidate, subject to sender eligibility and a successful test. |
+| Newsletter | The site builds a preview and a downloadable text draft from each reviewed issue. A repository Actions variable points to the hosted opt-in page after testing. WordPress.com is the free-plan candidate for managed signup, unsubscribe, and reviewed sends. |
 
 ### Repository layout
 

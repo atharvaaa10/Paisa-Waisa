@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Shell from '../../../layouts/Shell.astro';
+import { newsletterDraft } from '../../../lib/newsletter';
 import { getPublication, type Issue } from '../../../lib/publication';
 import { brand, formatDate, sitePath } from '../../../lib/site';
 
@@ -9,26 +10,32 @@ export const getStaticPaths = (async () => {
   return issues.map((issue) => ({ params: { issue: issue.issue_id }, props: { issue } }));
 }) satisfies GetStaticPaths;
 const { issue } = Astro.props as { issue: Issue };
+const draft = newsletterDraft(issue, Astro.site);
 ---
 
 <Shell title={`Email preview for ${formatDate(issue.published_at)}`} active="archive" noIndex>
   <div class="wrap reading-page email-page">
     <a class="back-link" href={sitePath(`editions/${issue.issue_id}/`)}>← Read this edition on the site</a>
     <h1 class="preview-title">Email preview</h1>
-    <p class="preview-subject"><strong>Subject</strong> {issue.title}</p>
+    <div class="preview-details">
+      <p class="preview-subject"><strong>Subject</strong> {draft.subject}</p>
+      <a class="text-link" href={sitePath(`editions/${issue.issue_id}/draft.txt`)} download={`paisa-waisa-${issue.issue_id}.txt`}>Download text draft <span aria-hidden="true">↓</span></a>
+    </div>
     <article class="email-message" aria-label="Newsletter draft">
       <header class="email-header">
-        <p class="eyebrow">The market brief · <time datetime={issue.published_at}>{formatDate(issue.published_at)}</time></p>
+        <p class="eyebrow">The market brief · <time datetime={issue.published_at}>{draft.date}</time></p>
         <h2>{brand}</h2>
       </header>
       <div class="email-body">
-        <p class="email-intro">{issue.summary}</p>
-        {issue.stories.map((story) => <section>
+        <p class="email-intro">{draft.summary}</p>
+        {draft.stories.map((story) => <section>
           <div class="story-meta"><span class="topic">{story.topic}</span><span>{story.region}</span></div>
           <h3>{story.headline}</h3>
           <p>{story.summary}</p>
-          <a class="text-link" href={sitePath(`stories/${story.slug}/`)}>Read the full story <span aria-hidden="true">↗</span></a>
+          <p><strong>Why it matters.</strong> {story.why_it_matters}</p>
+          <a class="text-link" href={story.url}>Read the full story <span aria-hidden="true">↗</span></a>
         </section>)}
+        <a class="text-link email-edition-link" href={draft.editionUrl}>Read this edition on the web <span aria-hidden="true">↗</span></a>
       </div>
     </article>
   </div>

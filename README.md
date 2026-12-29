@@ -27,7 +27,7 @@ npm run preview
 - `/` shows the lead story and the feed with combined topic and region filters.
 - `/editions/` lists the available issues.
 - `/editions/2026-12-28/` contains the first reviewed issue.
-- `/editions/2026-12-28/email/` renders an email draft using that issue's story order. The draft is for local review. Email delivery and opt-in are Phase 4 work.
+- `/editions/2026-12-28/email/` previews the email with the same story order as the public edition and provides a downloadable text draft.
 
 ## Edit an edition
 
@@ -42,6 +42,17 @@ GitHub Pages uses **GitHub Actions** as its publishing source. The [website work
 - For a material correction, edit the existing story under the same slug, set its update date, and add a short correction note. After deployment, check the original public URL and its dated note.
 - If a build or feed collection fails, inspect its Action run. GitHub Pages continues serving the last successful deployment. After fixing a build failure, push the correction through `main` and verify the public URL.
 - If a successful deployment contains a bad change, revert that commit on `main`. Wait for the new deployment, then check the homepage, affected story, and archive. To redeploy the current `main` after a transient outage, use **Run workflow** on the website workflow.
+
+## Email pilot
+
+The issue preview and its downloadable text draft use the reviewed issue's story order, market explanations, and absolute links to the public website. Open an issue's **Preview the email** page, then choose **Download text draft**. Use the subject line and paste the body into the provider's editor as a draft.
+
+1. Use an eligible publisher account on [WordPress.com Newsletter](https://wordpress.com/support/newsletter/). Add a [Subscribe block](https://wordpress.com/support/wordpress-editor/blocks/subscribe-block/) to a public signup page. Configure the sender display name and review the provider's subscriber confirmation and footer settings.
+2. Verify signup with a test inbox the publisher controls. Follow the confirmation link and check the subscriber status. Use the provider's [test email](https://wordpress.com/support/newsletter/send-newsletter-emails/) to check the draft on desktop and mobile. Test unsubscribe through an email to the opted-in test address and confirm the account shows it as unsubscribed.
+3. After the test, set the repository Actions variable `PAISA_WAISA_NEWSLETTER_SIGNUP_URL` to the verified public signup URL. Run **Verify and deploy website** on `main`, then check that **Subscribe by email** opens the hosted page. An unset variable keeps the newsletter in preview mode. The provider handles subscription records, consent confirmations, and unsubscribe.
+4. For a reviewed release, check the provider's draft or send history for the issue ID before sending. Record the issue ID, provider post or send reference, send timestamp, and status privately. If delivery status is unclear, check the provider's record before attempting another send.
+
+[WordPress.com publisher terms](https://automattic.com/tos/#minimum-age-requirements)
 
 ## Collect the latest source releases
 

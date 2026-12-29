@@ -1,0 +1,22 @@
+---
+import { newsletterSignup } from '../lib/newsletter';
+import { brand, sitePath } from '../lib/site';
+
+interface Props { issueId: string }
+const { issueId } = Astro.props;
+const preview = sitePath(`editions/${issueId}/email/`);
+---
+
+<aside class="newsletter-band" id="newsletter" aria-labelledby="newsletter-title">
+  <div>
+    <p class="eyebrow">The {brand} newsletter</p>
+    <h2 id="newsletter-title">The edition, in one email.</h2>
+    <p>{newsletterSignup
+      ? 'Get the reviewed brief by email. Confirm your address to subscribe.'
+      : 'Read the draft of the latest email edition.'}</p>
+  </div>
+  <div class="newsletter-actions">
+    {newsletterSignup && <a class="button button-dark" href={newsletterSignup.href}>Subscribe by email <span aria-hidden="true">↗</span></a>}
+    <a class={newsletterSignup ? 'text-link' : 'button button-dark'} href={preview}>Preview the email <span aria-hidden="true">↗</span></a>
+  </div>
+</aside>

@@ -1,5 +1,6 @@
 ---
 import Shell from '../../layouts/Shell.astro';
+import NewsletterBand from '../../components/NewsletterBand.astro';
 import { getPublication } from '../../lib/publication';
 import { formatDate, sitePath } from '../../lib/site';
 const { issues, latestIssue } = await getPublication();
@@ -20,12 +21,6 @@ const { issues, latestIssue } = await getPublication();
         <a class="text-link" href={sitePath(`editions/${issue.issue_id}/`)}>Read the edition <span aria-hidden="true">↗</span></a>
       </article>)}
     </div>
-    <aside class="newsletter-band" id="newsletter" aria-labelledby="newsletter-title">
-      <div>
-        <h2 id="newsletter-title">The newsletter</h2>
-        <p>Read the draft of the latest email edition.</p>
-      </div>
-      <a class="button button-dark" href={sitePath(`editions/${latestIssue.issue_id}/email/`)}>Preview the email <span aria-hidden="true">↗</span></a>
-    </aside>
+    <NewsletterBand issueId={latestIssue.issue_id} />
   </div>
 </Shell>

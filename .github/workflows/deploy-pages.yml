@@ -53,6 +53,7 @@ jobs:
         env:
           PAISA_WAISA_SITE: ${{ steps.pages.outputs.origin }}
           PAISA_WAISA_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          PAISA_WAISA_NEWSLETTER_SIGNUP_URL: ${{ vars.PAISA_WAISA_NEWSLETTER_SIGNUP_URL }}
         shell: bash
         run: |
           npm run build

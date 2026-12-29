@@ -1,8 +1,9 @@
 ---
 import Shell from '../layouts/Shell.astro';
 import StoryCard from '../components/StoryCard.astro';
+import NewsletterBand from '../components/NewsletterBand.astro';
 import { getPublication } from '../lib/publication';
-import { brand, formatDate, sitePath, tagline } from '../lib/site';
+import { formatDate, sitePath, tagline } from '../lib/site';
 
 const { stories, latestIssue } = await getPublication();
 const [lead] = latestIssue.stories;
@@ -58,14 +59,7 @@ const regions = [...new Set(stories.map((story) => story.region))].sort();
       </div>
     </section>
 
-    <aside class="newsletter-band" aria-labelledby="newsletter-title">
-      <div>
-        <p class="eyebrow">The {brand} newsletter</p>
-        <h2 id="newsletter-title">The edition, in one email.</h2>
-        <p>See what the stories look like in your inbox.</p>
-      </div>
-      <a class="button button-dark" href={sitePath(`editions/${latestIssue.issue_id}/email/`)}>Preview the email <span aria-hidden="true">↗</span></a>
-    </aside>
+    <NewsletterBand issueId={latestIssue.issue_id} />
   </div>
 </Shell>
 

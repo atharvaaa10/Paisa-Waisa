@@ -4,7 +4,7 @@
 
 Paisa Waisa is an English-language publication for readers who want to know what happened in global finance, how it could matter for markets, and what to watch next. The initial cash budget is $0. Start with a small set of official feeds and extend coverage after proving the publishing workflow.
 
-**Public pilot:** [Paisa Waisa on GitHub Pages](https://atharvaaa10.github.io/Paisa-Waisa/). The website and collection workflows run independently. The email pilot follows in Phase 4.
+**Public pilot:** [Paisa Waisa on GitHub Pages](https://atharvaaa10.github.io/Paisa-Waisa/). The website and collection workflows run independently. The email draft is available for review, with subscriber signup and delivery awaiting publisher setup.
 
 | Phase | Work | Exit criteria |
 | --- | --- | --- |

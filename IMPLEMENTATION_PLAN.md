@@ -45,6 +45,8 @@ Use the [roadmap](ROADMAP.md) for phase gates, the [PRD](PRD.md) for reader requ
 
 ## Phase 4. Email pilot
 
+The website generates the preview and text draft with public story links. A hosted publisher account and end-to-end email checks are required to activate signup. See the [pilot instructions](README.md#email-pilot).
+
 | Task | Implementation and verification |
 | --- | --- |
 | 4.1 Configure signup | Confirm eligibility and use a provider-authorized sender account. Configure the hosted form, confirmation, unsubscribe, and the provider's sender and footer settings. Share the signup only after a test subscription works. |
