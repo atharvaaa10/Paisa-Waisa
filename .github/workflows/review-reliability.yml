@@ -1,0 +1,43 @@
+name: Review collector reliability
+
+on:
+  schedule:
+    - cron: '43 1 * * 2'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check report fixtures
+        run: python -m unittest discover -s tests
+      - name: Summarize collection and publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          extra=()
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            extra+=(--include-today)
+          fi
+          report="$RUNNER_TEMP/paisa-waisa-reliability.md"
+          python -m pipeline.review --since 2026-12-29 --output "$report" "${extra[@]}"
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
+      - name: Store the reliability report
+        uses: actions/upload-artifact@v6
+        with:
+          name: reliability-review
+          path: ${{ runner.temp }}/paisa-waisa-reliability.md
+          retention-days: 30
+          if-no-files-found: error

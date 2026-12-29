@@ -1,4 +1,4 @@
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -125,6 +125,11 @@ class CollectionTests(unittest.TestCase):
             self.assertIn("Paisa Waisa collection", summary.read_text(encoding="utf-8"))
             self.assertEqual(read_snapshot(output), snapshot)
 
+    def test_failure_report_cannot_overwrite_a_usable_snapshot(self):
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as failure:
+            main(["--output", "queue.json", "--previous", "last.json", "--failure-report", "last.json"])
+        self.assertEqual(failure.exception.code, 2)
+
     def test_total_failure_preserves_previous_output_and_reports_failure(self):
         def unavailable(_source):
             raise TimeoutError("Example outage")
@@ -138,10 +143,14 @@ class CollectionTests(unittest.TestCase):
             write_snapshot(output, successful)
             before = output.read_bytes()
             with patch("pipeline.collect.collect", return_value=failed), patch("pipeline.collect.shutil.which", return_value="curl"), redirect_stdout(io.StringIO()):
-                code = main(["--output", str(output), "--summary", str(summary)])
+                code = main(["--output", str(output), "--summary", str(summary),
+                             "--failure-report", str(output.with_name("health.json"))])
             self.assertEqual(code, 1)
             self.assertEqual(output.read_bytes(), before)
             self.assertIn("All sources failed", summary.read_text(encoding="utf-8"))
+            report = read_snapshot(output.with_name("health.json"))
+            self.assertFalse(report.any_healthy)
+            self.assertEqual(report.candidates, [])
 
     def test_sarb_relative_feed_and_freshness_summary(self):
         sarb = next(source for source in load_sources() if source.source_id == "sarb")

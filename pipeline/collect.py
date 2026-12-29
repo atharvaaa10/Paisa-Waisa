@@ -218,7 +218,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, default=Path(".news/candidates.json"), help="Snapshot output")
     parser.add_argument("--previous", type=Path, help="Prior snapshot. Defaults to the existing output, if present.")
     parser.add_argument("--summary", type=Path, help="Append a Markdown run summary to this file")
+    parser.add_argument("--failure-report", type=Path, help="Write source health here if all feeds fail")
     args = parser.parse_args(argv)
+    previous_path = args.previous or args.output
+    if args.failure_report and args.failure_report.resolve() in {args.output.resolve(), previous_path.resolve()}:
+        parser.error("--failure-report must use a separate path from the candidate and previous snapshots")
     try:
         sources = load_sources(args.config)
     except (OSError, ValueError, TypeError) as error:
@@ -227,7 +231,6 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("curl is required and must be on PATH")
 
     previous = None
-    previous_path = args.previous or args.output
     if args.previous or previous_path.exists():
         try:
             previous = read_snapshot(previous_path)
@@ -244,6 +247,8 @@ def main(argv: list[str] | None = None) -> int:
         with summary_path.open("a", encoding="utf-8") as file:
             file.write(summary)
     if not snapshot.any_healthy:
+        if args.failure_report:
+            write_snapshot(args.failure_report, snapshot)
         return 1
     write_snapshot(args.output, snapshot)
     return 0

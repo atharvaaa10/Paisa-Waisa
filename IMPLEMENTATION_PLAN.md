@@ -69,8 +69,8 @@ Use the [roadmap](ROADMAP.md) for phase gates, the [PRD](PRD.md) for reader requ
 
 **Editorial milestone:** The [29 December edition](https://atharvaaa10.github.io/Paisa-Waisa/editions/2026-12-29/) uses three stories reviewed against the original releases, including the first published story from the South African Reserve Bank feed. Its [email draft](https://atharvaaa10.github.io/Paisa-Waisa/editions/2026-12-29/email/) uses the same issue order. The gaps from source publication to publication on the site were one day for the RBI story, seven days for SARB, and eight days for the Fed.
 
-- Observe the seven UTC days beginning 29 December 2026. Track the expected slots at minute 17 every two hours, the run creation and start times, and any gap or delayed start. Count manual runs separately.
-- For each source, track errors, the newest valid release time, and how many candidates entered the queue. Compare regional and topic totals across runs. Use the summaries before the seven-day artifacts expire.
+- The [weekly reliability workflow](https://github.com/atharvaaa10/Paisa-Waisa/actions/workflows/review-reliability.yml) collects schedule evidence, per-source errors, recent candidate coverage, and editorial lag. Run it manually for a partial-day snapshot or use the scheduled report for a complete week. It uses a ten-day health artifact retention window.
+- Review the seven complete UTC days beginning 29 December 2026 after the 5 January report. Compare the observed runs with the minute 17 schedule and look at gaps, delayed starts, feed failures, and the balance of coverage.
 - Record source-to-publication lag in calendar days when a story has date-only timestamps. The first edition's baseline is zero days for the RBI story, 11 days for the ECB story, and 20 days for the SEC story. These are three curated stories and do not establish an ongoing publishing target.
 - Use the full review to choose the next reliability fix. Record reader feedback when the email pilot has participants.
 - Review reader feedback and gaps by topic and region. Prioritize one addition at a time, such as IPO filings, fraud warnings, or regional releases.
