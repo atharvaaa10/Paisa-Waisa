@@ -45,14 +45,22 @@ GitHub Pages uses **GitHub Actions** as its publishing source. The [website work
 
 ## Email pilot
 
-The issue preview and its downloadable text draft use the reviewed issue's story order, market explanations, and absolute links to the public website. Open an issue's **Preview the email** page, then choose **Download text draft**. Use the subject line and paste the body into the provider's editor as a draft.
+The [email preview](https://atharvaaa10.github.io/Paisa-Waisa/editions/2026-12-28/email/) and [text draft](https://atharvaaa10.github.io/Paisa-Waisa/editions/2026-12-28/draft.txt) are live. Both use the same three reviewed stories, market explanations, and absolute story links. Subscriber signup and delivery are pending publisher setup.
 
-1. Use an eligible publisher account on [WordPress.com Newsletter](https://wordpress.com/support/newsletter/). Add a [Subscribe block](https://wordpress.com/support/wordpress-editor/blocks/subscribe-block/) to a public signup page. Configure the sender display name and review the provider's subscriber confirmation and footer settings.
-2. Verify signup with a test inbox the publisher controls. Follow the confirmation link and check the subscriber status. Use the provider's [test email](https://wordpress.com/support/newsletter/send-newsletter-emails/) to check the draft on desktop and mobile. Test unsubscribe through an email to the opted-in test address and confirm the account shows it as unsubscribed.
-3. After the test, set the repository Actions variable `PAISA_WAISA_NEWSLETTER_SIGNUP_URL` to the verified public signup URL. Run **Verify and deploy website** on `main`, then check that **Subscribe by email** opens the hosted page. An unset variable keeps the newsletter in preview mode. The provider handles subscription records, consent confirmations, and unsubscribe.
-4. For a reviewed release, check the provider's draft or send history for the issue ID before sending. Record the issue ID, provider post or send reference, send timestamp, and status privately. If delivery status is unclear, check the provider's record before attempting another send.
+### Finish the WordPress.com setup
 
-[WordPress.com publisher terms](https://automattic.com/tos/#minimum-age-requirements)
+Use the **Free** plan and a free `.wordpress.com` address to keep the newsletter setup at $0. An eligible publisher must follow WordPress.com's account terms, including parent or guardian supervision for eligible users under 18. [Free plan](https://wordpress.com/free/) · [Publisher terms](https://automattic.com/tos/#minimum-age-requirements)
+
+1. On **Claim your space on the web**, search for `paisawaisa` or `paisawaisabrief`. Select an available address ending in `.wordpress.com` and marked **Free**. Use **Skip purchase** if WordPress offers it to continue with a free address. An offer marked **Free for the first year** can carry a renewal charge.
+2. At the plan step, choose **Start with a free plan** or the **Free** option. If the site asks for payment details, review the address and plan selections before continuing.
+3. In the dashboard, open **Pages → Add New Page**. Name the page **Subscribe to Paisa Waisa**, add the **Subscribe** block, and publish the page. Open it in a private window. If it shows **Coming Soon**, check **Settings → Reading → Site visibility** and select **Public**. Copy the public signup page URL. [Subscribe block](https://wordpress.com/support/wordpress-editor/blocks/subscribe-block/) · [Site launch guide](https://wordpress.com/support/courses/create-your-website/launch-your-site/)
+
+### Verify and activate signup
+
+1. Configure the provider's sender display name and review its confirmation and footer settings. Verify signup with an inbox the publisher controls. Follow the confirmation link and check the subscriber status.
+2. Open the text draft and use its first line as the subject. Paste the body into the provider's editor as a draft. Check the three story links, the subject, and the provider footer in the mobile and desktop test messages. Verify unsubscribe from a message sent to the opted-in test inbox, then check that the provider shows it as unsubscribed. [WordPress.com test emails](https://wordpress.com/support/newsletter/send-newsletter-emails/)
+3. After the checks pass, set the repository Actions variable `PAISA_WAISA_NEWSLETTER_SIGNUP_URL` to the verified public page URL. Run **Verify and deploy website** on `main` and confirm **Subscribe by email** opens that page in a private window. An unset variable keeps the newsletter in preview mode.
+4. Send the reviewed pilot digest to opted-in readers. Check for an existing send for that issue first, then record the issue ID, provider reference, timestamp, and status privately. Check the provider's record before retrying if delivery status is unclear.
 
 ## Collect the latest source releases
 

@@ -23,7 +23,7 @@ Use the [roadmap](ROADMAP.md) for phase gates, the [PRD](PRD.md) for reader requ
 
 ## Phase 2. Scheduled collection
 
-**Status:** The collector and workflow are on GitHub. Two local live runs returned 23 candidates from all three publishers with stable IDs. The SEC review identified form-filtered RSS as the next filings option.
+**Status:** Complete. Two local live runs returned 23 candidates with stable IDs. The hosted verification run returned 22 candidates across the Fed, ECB, and RBI. All 10 collector tests passed. The SEC review identified form-filtered RSS as the next filings option. [Hosted collection run](https://github.com/atharvaaa10/Paisa-Waisa/actions/runs/52349468145)
 
 | Task | Implementation and verification |
 | --- | --- |
@@ -33,6 +33,8 @@ Use the [roadmap](ROADMAP.md) for phase gates, the [PRD](PRD.md) for reader requ
 | 2.4 Run on a schedule | Configure a scheduled and manually dispatchable workflow with bounded artifact retention. Publish per-source counts and failure reasons in the run summary. Walk through importing the snapshot and promoting a candidate into a reviewed story. |
 
 ## Phase 3. Public web pilot
+
+**Status:** Complete. GitHub Pages serves the reviewed edition and archive publicly. Verified the filters and navigation at desktop, 390px, and 320px widths. A bad issue reference stopped the build. The SEC story's correction is visible at the original story path. [Verified deployment](https://github.com/atharvaaa10/Paisa-Waisa/actions/runs/52350454741)
 
 [Public website](https://atharvaaa10.github.io/Paisa-Waisa/) · [Website workflow](https://github.com/atharvaaa10/Paisa-Waisa/actions/workflows/deploy-pages.yml) · [Recovery procedures](README.md#deploy-and-recover-the-public-site)
 
@@ -45,7 +47,13 @@ Use the [roadmap](ROADMAP.md) for phase gates, the [PRD](PRD.md) for reader requ
 
 ## Phase 4. Email pilot
 
-The website generates the preview and text draft with public story links. A hosted publisher account and end-to-end email checks are required to activate signup. See the [pilot instructions](README.md#email-pilot).
+**Status:** In progress. The public preview and text draft contain the same three stories in the same order, with verified public links. WordPress.com sign-in is complete and onboarding is at **Claim your space on the web**. The free address, plan, and public signup page still need to be set up. Test delivery and unsubscribe checks are pending. [Newsletter deployment](https://github.com/atharvaaa10/Paisa-Waisa/actions/runs/52450987561) · [Pilot instructions](README.md#email-pilot)
+
+- [x] Deploy the newsletter preview and downloadable draft. Exercise the optional signup link with an HTTPS test URL and confirm that preview mode works when the option is unset.
+- [ ] Choose the free WordPress.com address and plan, publish the signup page, and capture its public URL.
+- [ ] Create the provider draft. Verify opt-in, test delivery, story links, and unsubscribe using a publisher-controlled inbox.
+- [ ] Configure the verified signup URL, redeploy, and check it as an anonymous reader.
+- [ ] Release the first digest to opted-in pilot readers and record its delivery status.
 
 | Task | Implementation and verification |
 | --- | --- |
