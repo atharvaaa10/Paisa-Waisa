@@ -4,9 +4,10 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import io
+import json
 import unittest
 
-from pipeline.collect import collect, main, read_snapshot, write_snapshot
+from pipeline.collect import collect, format_summary, main, read_snapshot, write_snapshot
 from pipeline.feeds import FeedError, canonical_url, load_sources, parse_feed
 
 
@@ -24,7 +25,7 @@ def fixture_feed(source):
 
 class CollectionTests(unittest.TestCase):
     def setUp(self):
-        self.sources = load_sources()
+        self.sources = [source for source in load_sources() if source.source_id in FEEDS]
 
     def test_rss_duplicates_and_invalid_dates_are_counted(self):
         snapshot = collect(self.sources, NOW, fetch=fixture_feed)
@@ -113,6 +114,17 @@ class CollectionTests(unittest.TestCase):
         recovered = collect(self.sources, NOW, first, fixture_feed)
         self.assertEqual(next(item.change for item in recovered.candidates if item.source_id == "ecb"), "uncompared")
 
+    def test_first_run_creates_summary_directory(self):
+        snapshot = collect(self.sources, NOW, fetch=fixture_feed)
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "fresh" / "candidates.json"
+            summary = Path(directory) / "fresh" / "summary.md"
+            with patch("pipeline.collect.collect", return_value=snapshot), patch("pipeline.collect.shutil.which", return_value="curl"), redirect_stdout(io.StringIO()):
+                result = main(["--output", str(output), "--summary", str(summary)])
+            self.assertEqual(result, 0)
+            self.assertIn("Paisa Waisa collection", summary.read_text(encoding="utf-8"))
+            self.assertEqual(read_snapshot(output), snapshot)
+
     def test_total_failure_preserves_previous_output_and_reports_failure(self):
         def unavailable(_source):
             raise TimeoutError("Example outage")
@@ -130,6 +142,33 @@ class CollectionTests(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertEqual(output.read_bytes(), before)
             self.assertIn("All sources failed", summary.read_text(encoding="utf-8"))
+
+    def test_sarb_relative_feed_and_freshness_summary(self):
+        sarb = next(source for source in load_sources() if source.source_id == "sarb")
+        raw = (FIXTURES / "sarb.xml").read_bytes()
+        snapshot = collect([sarb], NOW, fetch=lambda _source: raw)
+        (candidate,) = snapshot.candidates
+        self.assertEqual(candidate.source_url, "https://www.resbank.co.za/en/home/publications/example-securities")
+        self.assertEqual(candidate.region, "Africa")
+        self.assertEqual(candidate.topic, "Markets & companies")
+        self.assertEqual(snapshot.sources[0].newest_published_at, "2026-12-24T08:00:00Z")
+        self.assertIn("Africa (1)", format_summary(snapshot))
+        stale = collect([sarb], NOW + timedelta(days=30), fetch=lambda _source: raw)
+        self.assertEqual(stale.candidates, [])
+        self.assertEqual(stale.sources[0].newest_published_at, "2026-12-24T08:00:00Z")
+
+    def test_previous_snapshots_without_freshness_still_load(self):
+        snapshot = collect(self.sources, NOW, fetch=fixture_feed)
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "candidates.json"
+            write_snapshot(path, snapshot)
+            current = json.loads(path.read_text(encoding="utf-8"))
+            for source in current["sources"]:
+                del source["newest_published_at"]
+            path.write_text(json.dumps(current), encoding="utf-8")
+            restored = read_snapshot(path)
+            self.assertEqual(restored.candidates, snapshot.candidates)
+            self.assertTrue(all(source.newest_published_at is None for source in restored.sources))
 
     def test_non_feed_documents_and_dtds_fail_parse(self):
         for content in (b"<html>Unavailable</html>", b"<rss>", b'<!DOCTYPE rss [<!ENTITY x "example">]><rss/>'):

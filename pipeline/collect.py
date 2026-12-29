@@ -32,6 +32,7 @@ class SourceHealth:
     invalid: int = 0
     outside_window: int = 0
     error: str | None = None
+    newest_published_at: str | None = None
 
 
 @dataclass
@@ -148,6 +149,7 @@ def collect(
         try:
             candidates, stats.seen = parse_feed(fetch(source), source, collected_at)
             stats.invalid = stats.seen - len(candidates)
+            stats.newest_published_at = max((item.published_at for item in candidates), default=None)
             if stats.seen and not candidates:
                 raise FeedError("Feed contained entries but none had usable titles, links, and dates")
         except (FeedError, OSError) as error:
@@ -186,12 +188,24 @@ def format_summary(snapshot: Snapshot) -> str:
     lines = [
         "## Paisa Waisa collection", "",
         f"Collected at `{snapshot.collected_at}`. {len(snapshot.candidates)} review candidates.",
-        "", "| Source | Status | Seen | Invalid | Outside window | Eligible | Queued | Detail |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
+        "", "| Source | Status | Newest release (UTC) | Seen | Invalid | Outside window | Eligible | Queued | Detail |",
+        "| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
     for stats in snapshot.sources:
         detail = " ".join((stats.error or "").split()).replace("|", "\\|")
-        lines.append(f"| {stats.publisher} | {stats.status} | {stats.seen} | {stats.invalid} | {stats.outside_window} | {stats.eligible} | {stats.queued} | {detail} |")
+        latest = stats.newest_published_at or "-"
+        lines.append(
+            f"| {stats.publisher} | {stats.status} | {latest} | {stats.seen} | {stats.invalid} | "
+            f"{stats.outside_window} | {stats.eligible} | {stats.queued} | {detail} |"
+        )
+    if snapshot.candidates:
+        lines.extend(["", "### Queued coverage"])
+        for label, values in (
+            ("Regions", (item.region for item in snapshot.candidates)),
+            ("Topics", (item.topic for item in snapshot.candidates)),
+        ):
+            tally = ", ".join(f"{name} ({count})" for name, count in sorted(Counter(values).items()))
+            lines.append(f"- **{label}** · {tally}")
     lines.extend(["", f"Compared with `{snapshot.compared_to}`." if snapshot.compared_to else "No prior snapshot was available for comparison."])
     if not snapshot.any_healthy:
         lines.append("All sources failed. The last usable snapshot was kept.")
@@ -225,7 +239,9 @@ def main(argv: list[str] | None = None) -> int:
     print(summary, end="")
     summary_path = args.summary or os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
-        with Path(summary_path).open("a", encoding="utf-8") as file:
+        summary_path = Path(summary_path)
+        summary_path.parent.mkdir(parents=True, exist_ok=True)
+        with summary_path.open("a", encoding="utf-8") as file:
             file.write(summary)
     if not snapshot.any_healthy:
         return 1

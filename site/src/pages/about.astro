@@ -1,6 +1,9 @@
 ---
 import Shell from '../layouts/Shell.astro';
 import { brand, sitePath } from '../lib/site';
+import feeds from '../../../pipeline/feeds.json';
+
+const publishers = new Intl.ListFormat('en', { type: 'conjunction' }).format(feeds.map(({ publisher }) => publisher));
 ---
 
 <Shell title="About the coverage" active="about">
@@ -13,7 +16,7 @@ import { brand, sitePath } from '../lib/site';
     <div class="article-body">
       <section>
         <h2>Where the stories come from</h2>
-        <p>Our pilot draws on selected releases from the U.S. Federal Reserve, the European Central Bank, and the Reserve Bank of India. We also check other primary sources when a story warrants it. Each story links to the material that supports it.</p>
+        <p>Our pilot draws on selected releases from the {publishers}. We also check other primary sources when a story warrants it. Each story links to the material that supports it.</p>
       </section>
       <section>
         <h2>How often we update</h2>

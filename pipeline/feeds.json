@@ -23,5 +23,13 @@
     "region": "Asia-Pacific",
     "lookback_days": 7,
     "utc_offset_minutes": 330
+  },
+  {
+    "source_id": "sarb",
+    "publisher": "South African Reserve Bank",
+    "url": "https://www.resbank.co.za/bin/sarb/solr/publications/rss",
+    "topic": "Monetary policy",
+    "region": "Africa",
+    "lookback_days": 14
   }
 ]

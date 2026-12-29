@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Example South African Reserve Bank publications</title>
+    <item>
+      <title>Example debt securities release</title>
+      <link>/en/home/publications/example-securities</link>
+      <guid>/content/sarb-project/en/home/publications/example-securities</guid>
+      <pubDate>2026-12-24T08:00:00Z</pubDate>
+      <category>Quarterly Bulletin</category>
+    </item>
+  </channel>
+</rss>
